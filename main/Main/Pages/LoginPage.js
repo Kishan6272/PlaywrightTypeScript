@@ -64,6 +64,10 @@ class LoginPage{
          this.bankAccountNumber=page.locator("//*[@name='accountNumber']");
          this.confirmBankAccountNumber=page.locator("//*[@name='confirmaccountNumber']");
          this.bankIFSCcode=page.locator("//*[@name='ifscCode']");
+         this.bankIfscYesButton=page.locator("//*[@class='seccanvasbutt']");
+         this.bankName=page.locator("//*[text()='  Bank Name ']/..//input");
+         this.bankAddress=page.locator("//*[text()='  Bank Address ']/..//input");
+
 
          this.validateButton=page.locator("//*[contains(text(),'Validate')]");
          this.noButton=page.locator("//*[contains(text(),' No ')]");
@@ -109,6 +113,9 @@ class LoginPage{
            this.bankAccountType=page.locator("//*[contains(text(),' Savings ')]");
            this.nomineeIfscCode=page.locator ("//*[@formcontrolname='ifcsCode']");
          this.saveButton=page.locator("//*[contains(text(), 'Save ')]");
+
+         this.nomineeBankName=page.locator("//input[@name='bankName']");
+         this.nomineeBankAddress=page.locator("//input[@name='bankAddress']");
 
 
          // Lifestyle And Health Page
@@ -222,8 +229,8 @@ class LoginPage{
         await clickWithTimeout(this.checkBox,20000);
         await clickWithTimeout(this.generateCodeButton,20000);
         for(let i=0;i<=5;i++){
-       await this.page.locator(`//*[@id='otp-input-${i}']`).fill("2");
-    }
+       await this.page.locator(`//*[@id='otp-input-${i}']`).fill("3");
+           }
          await clickWithTimeout(this.verifyCodeButton,20000);
          await fillWithTimeout(this.customersPansDetails,this.ExcelDataProvider[i].Pancard.toString(),20000);
          await clickWithTimeout(this.saveAndProceedButton,20000);
@@ -250,7 +257,7 @@ class LoginPage{
          }
     }
 
-     async secpersonalInfoCustomerProfileDetails(){
+     async secpersonalInfoCustomerProfileDetails(i){
          try{ 
             let place ="Gurugram, Sev 40, Haryana, 122001, India ";
           await clickWithTimeout(this.customerEducationField,20000);
@@ -259,9 +266,9 @@ class LoginPage{
           await clickWithTimeout(this.customerOccupation,20000);
           await clickWithTimeout(this.customerJobProfileInput,25000);
           await clickWithTimeout(this.customerJobProfileSelection,20000);          
-          await fillWithTimeout(this.customerAnnualIncome,"500000",20000);
+          await fillWithTimeout(this.customerAnnualIncome,this.ExcelDataProvider[i].Annual_Income.toString(),20000);
          await clickWithTimeout(this.customerWorkPlace,20000);
-         await this.customerWorkPlace.pressSequentially("MumbaiDelhi", { delay: 500 });
+         await this.customerWorkPlace.pressSequentially(this.ExcelDataProvider[i].Workspace.toString(), { delay: 500 });
          await this.saveAndProceedButton.click();
          
           console.log("Personal info Customer Profile details filled successfully");
@@ -274,12 +281,20 @@ class LoginPage{
     async bankDetailsSelection(i){
          try{   
             console.log("In bank details selection"); 
-          await fillWithTimeout(this.bankAccountNumber,"32441345345",20000);
-          await fillWithTimeout(this.confirmBankAccountNumber,"32441345345",20000);
-          await fillWithTimeout(this.bankIFSCcode,"SBIN0008549",20000);
-          await clickWithTimeout(this.validateButton,20000);
-          await clickWithTimeout(this.noButton,20000);
-          await clickWithTimeout(this.okButton,20000);
+          await fillWithTimeout(this.bankAccountNumber,this.ExcelDataProvider[i].Account_Number.toString(),20000);
+          await fillWithTimeout(this.confirmBankAccountNumber,this.ExcelDataProvider[i].Account_Number.toString(),20000);
+          await fillWithTimeout(this.bankIFSCcode,this.ExcelDataProvider[i].IFSC_Code.toString(),20000);
+
+            await clickWithTimeout(this.bankIfscYesButton,20000);
+            await fillWithTimeout(this.bankName,"SBI ITI MANKAPUR",20000);
+            await fillWithTimeout(this.bankAddress,"SBVI ITI MANKAPUR",20000);
+
+
+
+
+         //  await clickWithTimeout(this.validateButton,20000);
+         //  await clickWithTimeout(this.noButton,20000);
+         //  await clickWithTimeout(this.okButton,20000);
           await clickWithTimeout(this.saveAndProceedButton,20000);
           console.log("Bank Details filled successfully");
          // await this.page.waitForTimeout(2000);  
@@ -356,6 +371,8 @@ class LoginPage{
             await fillWithTimeout(this.nomineeAccountNumber,'1234567890',20000); 
             await clickWithTimeout(this.bankAccountType,20000);
             await fillWithTimeout(this.nomineeIfscCode,'ICIC0000001',20000);
+            await fillWithTimeout(this.nomineeBankName,"SBI ITI MANKAPUR",20000);
+            await fillWithTimeout(this.nomineeBankAddress,"SBVI ITI MANKAPUR",20000);
             await clickWithTimeout(this.saveButton,20000);
             await clickWithTimeout(this.saveAndProceedButton,20000);
 
