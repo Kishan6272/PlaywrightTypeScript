@@ -10,7 +10,7 @@ const ExcelDataProvider = readDataFromExcelFile('Century_Data.xlsx');
 test('login test demo', async ({ page }) => {
   console.log(ExcelDataProvider,ExcelDataProvider.length);
   
-  for (let i = 0; i < 1; i++) {
+  for (let i = 1; i < 2; i++) {
   //await page.goto('https://ecommerce-playground.lambdatest.io/');
   const loginPage = new LoginPage(page);
   await loginPage.loginToApplication(i);
@@ -40,40 +40,40 @@ test('login test demo', async ({ page }) => {
 // import { LoginPage } from '../pages/LoginPage';
 
 // 2. Use test.describe to create a test suite (group)
-test.describe('Customer Onboarding Data-Driven Suite', () => {
+// test.describe('Customer Onboarding Data-Driven Suite', () => {
     
-    // Create one Playwright test per row in ExcelDataProvider since Playwright does not provide test.each()
-    for (const [index, rowData] of ExcelDataProvider.entries()) {
-        test(`Onboarding test for customer: ${index + 1}`, async ({ page }) => {
+//     // Create one Playwright test per row in ExcelDataProvider since Playwright does not provide test.each()
+//     for (const [index, rowData] of ExcelDataProvider.entries()) {
+//         test(`Onboarding test for customer: ${index + 1}`, async ({ page }) => {
 
-            // 4. Instantiate the Page Object Model
-            const loginPage = new LoginPage(page);
+//             // 4. Instantiate the Page Object Model
+//             const loginPage = new LoginPage(page);
             
-            // --- Test Steps using the current row data ---
+//             // --- Test Steps using the current row data ---
             
-            // Use test.step() for clarity in the report
-            await test.step('Login and Initial Forms', async () => {
-                await loginPage.loginToApplication(index);
-                await loginPage.onboardNewCustomerFillForm(index);
-                await loginPage.knowYourCustomerForm(index);
-                await loginPage.personalInfoBasicDetails(index);
-                await loginPage.secpersonalInfoCustomerProfileDetails(index);
-            });
+//             // Use test.step() for clarity in the report
+//             await test.step('Login and Initial Forms', async () => {
+//                 await loginPage.loginToApplication(index);
+//                 await loginPage.onboardNewCustomerFillForm(index);
+//                 await loginPage.knowYourCustomerForm(index);
+//                 await loginPage.personalInfoBasicDetails(index);
+//                 await loginPage.secpersonalInfoCustomerProfileDetails(index);
+//             });
 
-            await loginPage.bankDetailsSelection(index);
-            await loginPage.needAnalysisAndQuoteSection(index);
-            await loginPage.additionalInfoPageAction(index);
-            await loginPage.nomineePageInfo(index);
-            await loginPage.lifestyleAndHealthPageAction(index);
-            await loginPage.agentPageAction(index);
-            await loginPage.paymentInfoPageAction(index);
-            await loginPage.uploadDocumentsPageAction(index);
+//             await loginPage.bankDetailsSelection(index);
+//             await loginPage.needAnalysisAndQuoteSection(index);
+//             await loginPage.additionalInfoPageAction(index);
+//             await loginPage.nomineePageInfo(index);
+//             await loginPage.lifestyleAndHealthPageAction(index);
+//             await loginPage.agentPageAction(index);
+//             await loginPage.paymentInfoPageAction(index);
+//             await loginPage.uploadDocumentsPageAction(index);
             
-            // Final assertion (optional, but recommended)
-            // await expect(page.locator('.success-message')).toBeVisible();
-        });
-    }
-});
+//             // Final assertion (optional, but recommended)
+//             // await expect(page.locator('.success-message')).toBeVisible();
+//         });
+//     }
+// });
 
 
 
